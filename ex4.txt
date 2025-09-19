@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarketHub - Buy & Sell</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #ffffff);
+      color: #333;
+    }
+
+    header {
+      background-color: #00acc1;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-title {
+      font-size: 1.5rem;
+      color: #007c91;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input, select {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    button {
+      background-color: #00acc1;
+      color: white;
+      padding: 12px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #00838f;
+    }
+
+    .product-list {
+      margin-top: 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .product {
+      background-color: #f5f5f5;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+    }
+
+    .product h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      color: #007c91;
+    }
+
+    .product p {
+      margin: 5px 0;
+    }
+
+    .product span {
+      font-weight: bold;
+      color: #333;
+    }
+
+    footer {
+      margin-top: 50px;
+      text-align: center;
+      background: #f0f0f0;
+      padding: 15px;
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>MarketHub - Buy & Sell</header>
+
+  <div class="container">
+    <div class="form-title">Add a Product</div>
+
+    <form id="productForm">
+      <label for="name">Product Name:</label>
+      <input type="text" id="name" placeholder="e.g. Samsung TV" required>
+
+      <label for="price">Price (₹):</label>
+      <input type="number" id="price" placeholder="e.g. 15000" required>
+
+      <label for="type">Type:</label>
+      <select id="type" required>
+        <option value="">-- Select --</option>
+        <option value="Buy">Buy</option>
+        <option value="Sell">Sell</option>
+      </select>
+
+      <button type="submit">Add Product</button>
+    </form>
+
+    <div class="product-list">
+      <h2 style="text-align:center; margin: 30px 0;">Products</h2>
+      <div class="grid" id="productGrid">
+        <!-- Default products and new products go here -->
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 MarketHub. All rights reserved.
+  </footer>
+
+  <script>
+    const form = document.getElementById('productForm');
+    const grid = document.getElementById('productGrid');
+
+    // Default products array
+    const defaultProducts = [
+      { name: "iPhone 13", price: "58000", type: "Sell" },
+      { name: "LG Smart TV", price: "32000", type: "Buy" },
+      { name: "Bajaj Bike", price: "75000", type: "Sell" },
+      { name: "HP Laptop", price: "45000", type: "Buy" },
+      { name: "Dining Table", price: "15000", type: "Sell" },
+      { name: "Air Conditioner", price: "28000", type: "Buy" }
+    ];
+
+    // Function to create product card
+    function createProductCard(name, price, type) {
+      const card = document.createElement('div');
+      card.classList.add('product');
+      card.innerHTML = `
+        <h3>${name}</h3>
+        <p>Price: <span>₹${price}</span></p>
+        <p>Type: <span>${type}</span></p>
+      `;
+      grid.appendChild(card);
+    }
+
+    // Load default products on page load
+    window.onload = function () {
+      defaultProducts.forEach(product => {
+        createProductCard(product.name, product.price, product.type);
+      });
+    };
+
+    // Add new product from form
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const price = document.getElementById('price').value;
+      const type = document.getElementById('type').value;
+
+      createProductCard(name, price, type);
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
